@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIFTY SMC Sniper Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>NIFTY SMC Sniper</h1>
+        <div class="credentials">
+            <input type="text" id="clientId" placeholder="Dhan Client ID">
+            <input type="password" id="accessToken" placeholder="Dhan Access Token">
+            <button id="startBtn" onclick="startDashboard()">Start Auto-Sync</button>
+        </div>
+    </header>
+
+    <main id="dashboard" class="hidden">
+        <section class="card metrics-grid">
+            <div class="metric">
+                <h3>NIFTY Spot</h3>
+                <p id="spotPrice">--</p>
+            </div>
+            <div class="metric">
+                <h3>Prev Day Close</h3>
+                <p id="prevClose">--</p>
+            </div>
+            <div class="metric">
+                <h3>Calculated ATM</h3>
+                <p id="atmStrike">--</p>
+            </div>
+        </section>
+
+        <section class="card options-grid">
+            <div class="option-box call">
+                <h3>OTM CE Premium</h3>
+                <p id="cePremium">--</p>
+                <small id="ceStrikeLabel">Strike: --</small>
+            </div>
+            <div class="sniper-box">
+                <h3>Sniper Point</h3>
+                <p id="sniperPoint" class="highlight">--</p>
+                <small>(CE + PE) / 2</small>
+            </div>
+            <div class="option-box put">
+                <h3>OTM PE Premium</h3>
+                <p id="pePremium">--</p>
+                <small id="peStrikeLabel">Strike: --</small>
+            </div>
+        </section>
+
+        <section class="card smc-grid">
+            <div class="smc-analysis">
+                <h2>SMC Analysis</h2>
+                <ul>
+                    <li><strong>BOS (Break of Structure):</strong> <span id="smcBOS">--</span></li>
+                    <li><strong>CHoCH (Change of Character):</strong> <span id="smcChoch">--</span></li>
+                    <li><strong>Demand Zone:</strong> <span id="smcDemand">--</span></li>
+                    <li><strong>Supply Zone:</strong> <span id="smcSupply">--</span></li>
+                    <li><strong>Liquidity Sweep:</strong> <span id="smcLiquidity">--</span></li>
+                </ul>
+            </div>
+            
+            <div class="trade-decision">
+                <h2>Trade Execution</h2>
+                <div class="decision-badge" id="tradeBias">Awaiting Data...</div>
+                <div class="execution-levels">
+                    <p><strong>Entry:</strong> <span id="tradeEntry">--</span></p>
+                    <p><strong>Stoploss:</strong> <span id="tradeSL">--</span></p>
+                    <p><strong>Target:</strong> <span id="tradeTarget">--</span></p>
+                </div>
+            </div>
+        </section>
+        
+        <p class="status">Last Updated: <span id="lastUpdated">--</span></p>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
